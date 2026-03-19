@@ -15,7 +15,7 @@ const CodeBackground = () => {
     containerRef.current.appendChild(renderer.domElement);
 
     // Create falling code symbols
-    const symbols = ["</>", "{}", "[]", "01", "JS", "=>", "&&", "||", "//", "##"];
+    const symbols = ["✨" ,"🍃"];
     const particleCount = 60;
     const particles: { mesh: THREE.Object3D; speed: number; rotSpeed: number }[] = [];
 
@@ -134,3 +134,4 @@ const CodeBackground = () => {
 };
 
 export default CodeBackground;
+//"</>", "{}", "[]", "01", "JS", "=>", "&&", "||", "//", "##"

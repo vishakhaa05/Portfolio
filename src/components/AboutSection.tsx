@@ -16,7 +16,7 @@ const skills = [
 const techStack = [
   "React", "Next.js", "Node.js", "Express", "MongoDB", "SQL",
   "JavaScript", "TypeScript", "Tailwind CSS", "HTML5", "CSS3",
-  "Git", "REST APIs", "Python",
+  "Git", "REST APIs",
 ];
 
 const education = [
