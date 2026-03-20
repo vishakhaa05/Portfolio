@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 const navLinks = [
   { href: "#hero", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
   { href: "#projects", label: "Projects" },
   { href: "#contact", label: "Contact" },
 ];
@@ -27,9 +29,10 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
-        <a href="#hero" className="font-heading font-bold text-xl text-gradient">
-          {"<V />"}
-        </a>
+        <a href="#hero" className="font-heading font-extrabold text-2xl tracking-wide">
+  <span className="text-yellow-500">VISH</span>
+  <span className="text-gray-600">AKHA</span>
+</a>
 
         {/* Desktop */}
         <div className="hidden md:flex items-center gap-8">
