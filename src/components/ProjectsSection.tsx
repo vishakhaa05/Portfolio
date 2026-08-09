@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// 👉 import your images
 import adminImg from "/project1.png";
 import ecommerceImg from "/project3.png";
 import taxImg from "/project2.png";
@@ -22,7 +21,7 @@ const projects = [
     description: "Designed and built a responsive e-commerce UI with product listings, navigation, shopping cart, and product detail pages with state management.",
     tech: ["React", "Next.js", "Node.js", "CSS"],
     github: "https://github.com/vishakhaa05/e-commerce_platform",
-    live: "https://e-commerce-platform-llu4.vercel.app/",
+    live: "https://e-commerce-platform-cg71.vercel.app/",
     image: ecommerceImg,
   },
   {
