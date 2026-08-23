@@ -14,61 +14,24 @@ const CodeBackground = () => {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     containerRef.current.appendChild(renderer.domElement);
 
-    // Create falling code symbols
-    const symbols = ["✨" ,"🍃"];
-    const particleCount = 60;
-    const particles: { mesh: THREE.Object3D; speed: number; rotSpeed: number }[] = [];
-
-    const createTextTexture = (text: string) => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 64;
-      canvas.height = 64;
-      const ctx = canvas.getContext("2d")!;
-      ctx.fillStyle = "transparent";
-      ctx.fillRect(0, 0, 64, 64);
-      ctx.font = "bold 24px JetBrains Mono, monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = `rgba(250, 204, 21, ${0.15 + Math.random() * 0.25})`;
-      ctx.fillText(text, 32, 32);
-      const texture = new THREE.CanvasTexture(canvas);
-      return texture;
-    };
-
-    for (let i = 0; i < particleCount; i++) {
-      const symbol = symbols[Math.floor(Math.random() * symbols.length)];
-      const texture = createTextTexture(symbol);
-      const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
-      const sprite = new THREE.Sprite(material);
-      sprite.position.set(
-        (Math.random() - 0.5) * 30,
-        (Math.random() - 0.5) * 30,
-        (Math.random() - 0.5) * 15 - 5
-      );
-      sprite.scale.set(1.2, 1.2, 1);
-      scene.add(sprite);
-      particles.push({
-        mesh: sprite,
-        speed: 0.005 + Math.random() * 0.015,
-        rotSpeed: (Math.random() - 0.5) * 0.01,
-      });
-    }
-
-    // Glowing particles
+    // Glowing stardust particles
     const glowGeometry = new THREE.BufferGeometry();
-    const glowCount = 100;
+    const glowCount = 250; // Increased count for a denser, more aesthetic stardust field
     const glowPositions = new Float32Array(glowCount * 3);
     for (let i = 0; i < glowCount * 3; i += 3) {
-      glowPositions[i] = (Math.random() - 0.5) * 40;
-      glowPositions[i + 1] = (Math.random() - 0.5) * 40;
+      glowPositions[i] = (Math.random() - 0.5) * 45;
+      glowPositions[i + 1] = (Math.random() - 0.5) * 45;
       glowPositions[i + 2] = (Math.random() - 0.5) * 20 - 5;
     }
     glowGeometry.setAttribute("position", new THREE.BufferAttribute(glowPositions, 3));
+    
+    // Shader-like points material
     const glowMaterial = new THREE.PointsMaterial({
-      color: 0xfacc15,
-      size: 0.08,
+      color: 0x7c5cfc,
+      size: 0.12,
       transparent: true,
-      opacity: 0.4,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
     });
     const glowPoints = new THREE.Points(glowGeometry, glowMaterial);
     scene.add(glowPoints);
@@ -86,21 +49,13 @@ const CodeBackground = () => {
     const animate = () => {
       animationId = requestAnimationFrame(animate);
 
-      particles.forEach((p) => {
-        p.mesh.position.y -= p.speed;
-        p.mesh.position.x += p.rotSpeed;
-        if (p.mesh.position.y < -15) {
-          p.mesh.position.y = 15;
-          p.mesh.position.x = (Math.random() - 0.5) * 30;
-        }
-      });
+      // Rotate stardust slowly
+      glowPoints.rotation.y += 0.0004;
+      glowPoints.rotation.x += 0.0002;
 
-      glowPoints.rotation.y += 0.0003;
-      glowPoints.rotation.x += 0.0001;
-
-      // Parallax
-      camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.02;
-      camera.position.y += (-mouseY * 0.5 - camera.position.y) * 0.02;
+      // Parallax effect based on cursor
+      camera.position.x += (mouseX * 0.7 - camera.position.x) * 0.02;
+      camera.position.y += (-mouseY * 0.7 - camera.position.y) * 0.02;
 
       renderer.render(scene, camera);
     };
