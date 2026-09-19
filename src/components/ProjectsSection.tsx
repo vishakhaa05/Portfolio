@@ -15,6 +15,7 @@ import taxImg from "/project2.png";
 import ecommerceImg from "/project3.png";
 import drumImg from "/project4.png";
 import authImg from "/project5.png";
+import thinkboardImg from "/project6.png";
 
 
 interface ProjectDetails {
@@ -33,6 +34,25 @@ interface ProjectDetails {
 }
 
 const projects: ProjectDetails[] = [
+  {
+    title: "ThinkBoard Note-Taking Platform",
+    category: "Full Stack",
+    description: "Full-stack note management platform featuring real-time note creation, edit/delete capabilities, responsive grid dashboard, and REST API storage.",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Vite"],
+    github: "https://github.com/vishakhaa05/ThinkBoard",
+    live: "https://frontend-tau-black-49.vercel.app/",
+    image: thinkboardImg,
+    problem: "Organizing daily notes and learning logs requires a fast, distraction-free dashboard with real-time backend synchronization and clean card rendering.",
+    solution: "Developed a full-stack SPA using React, Vite, and Tailwind CSS backed by Express.js REST API endpoints and a MongoDB database. Implemented dynamic CRUD routes and responsive dark-mode styling.",
+    features: [
+      "Responsive card grid dashboard with custom neon accent borders.",
+      "Complete CRUD functionality: create, view, edit, and delete notes seamlessly.",
+      "Dedicated creation (/create) and single note management (/note/:id) routes.",
+      "Formatted date timestamps and snippet previews for fast scanning.",
+    ],
+    challenges: "Synchronizing client-side routes smoothly with REST API response cycles without triggering unnecessary re-renders.",
+    learnings: "Deepened expertise in designing RESTful APIs, React Router navigation, Tailwind CSS component styling, and Vercel deployment workflows.",
+  },
   {
     title: "E-Commerce Web Platform (Dummy Store)",
     category: "Full Stack",
