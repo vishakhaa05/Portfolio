@@ -1,119 +1,164 @@
 import { motion } from "framer-motion";
-import { Briefcase, Calendar, CheckCircle2, ChevronRight } from "lucide-react";
+import { Briefcase, GraduationCap, Award, Calendar, MapPin, CheckCircle2 } from "lucide-react";
 
 interface ExperienceItem {
   role: string;
   company: string;
   duration: string;
   type: string;
+  isCurrent?: boolean;
+  location: string;
+  icon: React.ComponentType<any>;
   points: string[];
+  skills: string[];
 }
 
-const experiences: ExperienceItem[] = [
+const experiencesData: ExperienceItem[] = [
   {
     role: "Software Developer Intern",
     company: "Equipped Analytical Intelligence",
-    duration: "Ongoing",
+    duration: "06/2024 – Present",
     type: "Internship",
+    isCurrent: true,
+    location: "Noida, UP, India",
+    icon: Briefcase,
     points: [
       "Currently designing and building full-stack web solutions using the MERN stack (React, Node.js, Express.js, MongoDB).",
-      "Developing reusable, responsive React components and integrating them with secure backend REST APIs.",
+      "Developing reusable, responsive React components and integrating secure backend RESTful APIs.",
       "Working closely with backend databases and caching layers to ensure quick data delivery and API responsiveness.",
-      "Participating actively in debugging, version control (Git/GitHub), and deployment workflows.",
+      "Participating actively in debugging, version control (Git/GitHub), and production deployment workflows."
     ],
+    skills: ["React.js", "Node.js", "Express.js", "MongoDB", "TypeScript", "REST APIs", "Git & GitHub", "Tailwind CSS"]
   },
   {
-    role: "Full-Stack Developer",
-    company: "Professional Project Experience",
-    duration: "9 Months (Mentored)",
+    role: "Full-Stack Developer Mentorship",
+    company: "Professional Mentorship Program",
+    duration: "10/2023 – 06/2024 (9 Months)",
     type: "Mentorship",
+    isCurrent: false,
+    location: "Remote",
+    icon: Award,
     points: [
-      "Developed and optimized full-stack web projects under the guidance and supervision of a professional senior developer.",
-      "Built responsive frontend layouts and modular React components utilizing standard UI frameworks and vanilla CSS styling.",
-      "Engineered secure backend services featuring JWT authentication, database schemas, and API integration paths.",
-      "Collaborated in Git/GitHub code reviews, feature testing, debugging processes, and production deployment scripts.",
+      "Developed and optimized full-stack web projects under the direct guidance of a professional senior staff engineer.",
+      "Built responsive frontend layouts and modular React components utilizing modern UI frameworks and styling.",
+      "Engineered secure backend services featuring JWT authentication, role-based access control, and database schemas.",
+      "Collaborated in Git/GitHub code reviews, automated feature testing, debugging processes, and deployment scripts."
     ],
+    skills: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Auth", "Postman", "CSS3", "JavaScript ES6+"]
   },
+  {
+    role: "B.Tech in Computer Science Engineering (Cyber Security)",
+    company: "B.S.A. College of Engineering & Technology",
+    duration: "08/2022 – 05/2026",
+    type: "Academics",
+    isCurrent: false,
+    location: "Mathura, UP, India",
+    icon: GraduationCap,
+    points: [
+      "Specialization in Cyber Security with a cumulative 8.17 CGPA across core coursework.",
+      "Focus on Object-Oriented Programming (OOP), Data Structures & Algorithms, Network Security, and Web Architectures."
+    ],
+    skills: ["Computer Science", "Cyber Security", "DSA", "OOPs", "Web Architecture"]
+  }
 ];
 
 const ExperienceSection = () => {
   return (
-    <section id="experience" className="section-padding bg-muted/10 relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 right-10 w-[300px] h-[300px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
-
-      <div className="max-w-5xl mx-auto relative z-10">
-        
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-gradient mb-2">
+    <section id="experience" className="space-y-6 scroll-mt-24">
+      
+      {/* Section Header Card */}
+      <div className="rounded-3xl bg-white border border-[#E9E5FF] p-6 shadow-xs space-y-4">
+        <div className="border-b border-[#E9E5FF] pb-3 space-y-1">
+          <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#7C5CFC] flex items-center gap-1.5">
+            <Briefcase className="w-3.5 h-3.5" />
+            <span>Career & Experience Log</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-[#1E1E2E]">
             Professional Experience
           </h2>
-          <div className="w-16 h-1 bg-primary mx-auto mb-4 rounded-full" />
-          <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
-            A chronological timeline of my internships, professional mentorships, and software engineering experience.
-          </p>
-        </motion.div>
+        </div>
 
-        {/* Timeline Path */}
-        <div className="relative border-l border-border pl-6 md:pl-10 ml-4 md:ml-10 space-y-12">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.role + exp.company}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              className="relative group"
-            >
-              {/* Timeline marker with custom icon */}
-              <span className="absolute -left-[45px] md:-left-[61px] top-2 w-9 h-9 rounded-full border border-border bg-background flex items-center justify-center group-hover:border-primary/50 group-hover:bg-primary/5 transition-all duration-300 shadow-sm z-20">
-                <Briefcase className="h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
-              </span>
+        {/* Experience Cards */}
+        <div className="space-y-4">
+          {experiencesData.map((exp, index) => {
+            const IconComp = exp.icon;
+            return (
+              <motion.div
+                key={exp.role + exp.company}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="rounded-2xl border border-[#E9E5FF] bg-[#FAF9FF] p-5 hover:border-[#7C5CFC]/40 transition-all duration-300 relative overflow-hidden space-y-3"
+              >
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 border-b border-[#E9E5FF] pb-3">
+                  
+                  <div className="flex items-start gap-3">
+                    <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC] shrink-0 mt-0.5">
+                      <IconComp className="w-5 h-5" />
+                    </div>
 
-              {/* Experience Card */}
-              <div className="glass rounded-xl p-6 md:p-8 border border-border/50 hover:border-primary/20 transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-primary/5 relative">
-                {/* Glow outline on hover */}
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-primary/0 to-primary/0 hover:from-primary/2 hover:to-transparent opacity-0 hover:opacity-100 transition-all duration-500 pointer-events-none" />
+                    <div className="space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-base font-heading font-extrabold text-[#1E1E2E]">
+                          {exp.role}
+                        </h3>
+                        {exp.isCurrent && (
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#43C98B]/15 text-[#43C98B] border border-[#43C98B]/30">
+                            Active Position
+                          </span>
+                        )}
+                      </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-3">
-                    <span className="px-2.5 py-0.5 text-xs font-semibold rounded bg-primary/10 text-primary border border-primary/20">
-                      {exp.type}
-                    </span>
-                    <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5" />
-                      {exp.duration}
-                    </span>
+                      <div className="text-xs font-semibold text-[#1E1E2E]/80">
+                        {exp.company}
+                      </div>
+
+                      <div className="flex items-center gap-2 text-xs text-[#6B6B85]">
+                        <span className="flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-[#7C5CFC]" />
+                          {exp.location}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#7C5CFC] border border-[#E9E5FF] text-xs font-mono font-semibold shrink-0">
+                    <Calendar className="w-3.5 h-3.5" />
+                    <span>{exp.duration}</span>
                   </div>
                 </div>
 
-                <h3 className="text-xl md:text-2xl font-heading font-bold text-gradient-purple">
-                  {exp.role}
-                </h3>
-                <h4 className="text-base font-semibold text-foreground/90 mt-1">
-                  {exp.company}
-                </h4>
+                {/* Responsibilities */}
+                <div className="space-y-2.5">
+                  <ul className="space-y-1.5 text-xs text-[#6B6B85] leading-relaxed">
+                    {exp.points.map((pt, pIdx) => (
+                      <li key={pIdx} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#7C5CFC] shrink-0 mt-0.5" />
+                        <span className="text-[#1E1E2E]/90">{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <ul className="mt-6 space-y-3.5">
-                  {exp.points.map((pt, pIdx) => (
-                    <li key={pIdx} className="flex items-start gap-3 text-sm md:text-base text-muted-foreground leading-relaxed">
-                      <ChevronRight className="h-4.5 w-4.5 text-primary shrink-0 mt-1" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          ))}
+                  {/* Tech Pills */}
+                  <div className="pt-1 flex flex-wrap gap-1.5">
+                    {exp.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-medium bg-white text-[#1E1E2E] border border-[#E9E5FF]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+              </motion.div>
+            );
+          })}
         </div>
       </div>
+
     </section>
   );
 };

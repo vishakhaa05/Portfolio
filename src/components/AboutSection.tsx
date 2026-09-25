@@ -1,135 +1,127 @@
 import { motion } from "framer-motion";
-import { Database, Layers, Sparkles, GraduationCap } from "lucide-react";
+import { GraduationCap, Briefcase, Target, User } from "lucide-react";
 
 const AboutSection = () => {
   return (
-    <section id="about" className="section-padding relative overflow-hidden">
-      {/* Aesthetic ambient lighting */}
-      <div className="absolute top-1/4 left-10 w-[250px] h-[250px] rounded-full bg-primary/5 blur-[80px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto relative z-10">
+    <section id="about" className="space-y-6 scroll-mt-24">
+      
+      {/* Social Profile Header Card for About Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4 }}
+        className="rounded-3xl border border-[#E9E5FF] bg-white p-6 shadow-xs space-y-6"
+      >
         
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-gradient mb-2">
-            About Me
-          </h2>
-          <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
-        </motion.div>
+        {/* Title Header */}
+        <div className="flex items-center justify-between border-b border-[#E9E5FF] pb-4">
+          <div className="space-y-1">
+            <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#7C5CFC] flex items-center gap-1.5">
+              <User className="w-3.5 h-3.5" />
+              <span>Developer Biography</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-[#1E1E2E]">
+              About Vishakha
+            </h2>
+          </div>
 
-        {/* Two Column Grid */}
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          <span className="px-3 py-1 rounded-full bg-[#FAF9FF] border border-[#E9E5FF] text-[#7C5CFC] text-xs font-mono font-bold">
+            @vishakhaa05
+          </span>
+        </div>
+
+        {/* 2-Column Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
-          {/* LEFT: Mini Glass Feature Cards */}
-          <div className="lg:col-span-6 space-y-4">
+          {/* Left Column: Natural Bio Story */}
+          <div className="lg:col-span-7 space-y-3.5 text-[#6B6B85] leading-relaxed text-xs sm:text-sm">
+            <p>
+              I am a dedicated Software Developer specializing in <strong className="text-[#1E1E2E] font-semibold">Frontend & Full-Stack MERN development</strong>. I am currently pursuing my Bachelor of Technology in Computer Science Engineering (Specialization in Cyber Security) at <strong className="text-[#1E1E2E] font-semibold">B.S.A. College of Engineering and Technology, Mathura</strong>, maintaining an 8.17 CGPA.
+            </p>
+
+            <p>
+              Currently, I work as a <strong className="text-[#7C5CFC] font-semibold">Software Developer Intern at Equipped Analytical Intelligence, Noida</strong>, where I actively build responsive React interfaces, design modular component hierarchies, and integrate secure backend REST APIs with MongoDB.
+            </p>
+
+            <p>
+              My engineering philosophy focuses on clarity, maintainability, and user-centric design: building interfaces that are smooth and responsive while keeping backend code structured and reliable.
+            </p>
+
+            <div className="pt-2">
+              <div className="text-xs font-bold text-[#1E1E2E] mb-2">Core Technical Specialties:</div>
+              <div className="flex flex-wrap gap-1.5">
+                {["React.js", "Node.js & Express", "MongoDB", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "Redux Toolkit", "RESTful APIs"].map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-xl text-xs font-mono font-semibold bg-[#F0ECFF] text-[#7C5CFC]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Key Bio Highlight Cards */}
+          <div className="lg:col-span-5 space-y-3">
             
-            {/* Card 1: MERN */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              whileHover={{ scale: 1.02 }}
-              className="glass rounded-xl p-5 border border-border/50 hover:border-primary/20 flex gap-4 transition-all duration-300 shadow-sm cursor-default"
-            >
-              <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0 self-start">
-                <Layers className="h-5 w-5" />
+            {/* Academic Card */}
+            <div className="p-4 rounded-2xl bg-[#FAF9FF] border border-[#E9E5FF] space-y-2">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC]">
+                  <GraduationCap className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-heading font-bold text-xs sm:text-sm text-[#1E1E2E]">B.Tech Computer Science</h3>
+                  <p className="text-[11px] text-[#6B6B85]">B.S.A. College, Mathura (2022 - 2026)</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-heading font-bold text-foreground">
-                  Full-Stack MERN
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                  Building reactive client-side interfaces and structured Express.js services.
-                </p>
+              <div className="text-xs text-[#6B6B85] pt-2 border-t border-[#E9E5FF] flex items-center justify-between">
+                <span>Cyber Security</span>
+                <span className="font-mono font-bold text-[#7C5CFC]">8.17 CGPA</span>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Card 2: Backend & Database */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              whileHover={{ scale: 1.02 }}
-              className="glass rounded-xl p-5 border border-border/50 hover:border-primary/20 flex gap-4 transition-all duration-300 shadow-sm cursor-default"
-            >
-              <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0 self-start">
-                <Database className="h-5 w-5" />
+            {/* Internship Card */}
+            <div className="p-4 rounded-2xl bg-[#FAF9FF] border border-[#E9E5FF] space-y-2">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC]">
+                  <Briefcase className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-heading font-bold text-xs sm:text-sm text-[#1E1E2E]">Software Developer Intern</h3>
+                  <p className="text-[11px] text-[#6B6B85]">Equipped Analytical Intelligence, Noida</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-heading font-bold text-foreground">
-                  Backend & Database Design
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                  Designing optimized MongoDB and MySQL schemas with Redis caching layers.
-                </p>
+              <div className="text-xs text-[#6B6B85] pt-2 border-t border-[#E9E5FF] flex items-center justify-between">
+                <span>Active Internship (MERN)</span>
+                <span className="font-mono text-[#43C98B] font-semibold">Jun 2024 – Present</span>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Card 3: Premium UI/UX */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              whileHover={{ scale: 1.02 }}
-              className="glass rounded-xl p-5 border border-border/50 hover:border-primary/20 flex gap-4 transition-all duration-300 shadow-sm cursor-default"
-            >
-              <div className="p-3 rounded-lg bg-primary/10 text-primary shrink-0 self-start">
-                <Sparkles className="h-5 w-5" />
+            {/* Goal Card */}
+            <div className="p-4 rounded-2xl bg-[#FAF9FF] border border-[#E9E5FF] space-y-2">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC]">
+                  <Target className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-heading font-bold text-xs sm:text-sm text-[#1E1E2E]">Career Goals</h3>
+                  <p className="text-[11px] text-[#6B6B85]">Building Modern Software Products</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-heading font-bold text-foreground">
-                  Premium UI & Interactivity
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                  Crafting fluid micro-animations, dark modes, and interactive web layouts.
-                </p>
-              </div>
-            </motion.div>
+              <p className="text-xs text-[#6B6B85] pt-2 border-t border-[#E9E5FF] leading-relaxed">
+                Eager to join high-impact engineering teams, build production-grade web applications, and grow as a full-stack engineer.
+              </p>
+            </div>
 
           </div>
 
-          {/* RIGHT: Statement & Academic Highlights */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-6 space-y-6"
-          >
-            <h3 className="text-2xl md:text-3xl font-heading font-light text-foreground leading-tight">
-              Building clean, performant code for <strong className="font-bold text-gradient">modern web architectures</strong>.
-            </h3>
-
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              I am a web developer focused on designing robust backend services and reactive frontend experiences. I aim to write highly maintainable, clean code that translates visual ideas and application requirements into secure, responsive digital products.
-            </p>
-
-            {/* Academic pill tags */}
-            <div className="pt-4 flex flex-wrap gap-3">
-              <span className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-muted border border-border/50 text-foreground">
-                <GraduationCap className="h-4 w-4 text-primary" />
-                BSA College Mathura
-              </span>
-              <span className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-muted border border-border/50 text-foreground">
-                ★ 8.17 CGPA
-              </span>
-              <span className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-muted border border-border/50 text-foreground">
-                Class of 2026
-              </span>
-            </div>
-          </motion.div>
-
         </div>
 
-      </div>
+      </motion.div>
+
     </section>
   );
 };

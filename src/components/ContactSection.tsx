@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Send, CheckCircle2, Mail, Phone, MapPin, Loader2, ArrowRight } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Github, Linkedin, Loader2, Download, MessageSquare } from "lucide-react";
 import { toast } from "sonner";
 
 interface FormErrors {
@@ -51,189 +51,190 @@ const ContactSection = () => {
 
     setLoading(true);
 
-    // Simulate sending message to backend API with network delay
     setTimeout(() => {
       setLoading(false);
-      toast.success("Thank you for reaching out! I'll get back to you soon.", {
-        description: "Your message was sent successfully.",
+      toast.success("Message sent successfully!", {
+        description: "Thank you for reaching out. I will get back to you soon.",
         duration: 5000,
       });
       setForm({ name: "", email: "", message: "" });
       setErrors({});
-    }, 1800);
+    }, 1200);
   };
 
   return (
-    <section id="contact" className="section-padding bg-muted/20 relative overflow-hidden">
-      {/* Background decoration blur */}
-      <div className="absolute bottom-0 right-0 w-[300px] h-[300px] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto relative z-10">
+    <section id="contact" className="space-y-6 scroll-mt-24">
+      
+      {/* Outer Card */}
+      <div className="rounded-3xl bg-white border border-[#E9E5FF] p-6 shadow-xs space-y-6">
         
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-gradient mb-2">
-            Get In Touch
+        {/* Section Header */}
+        <div className="border-b border-[#E9E5FF] pb-3 space-y-1">
+          <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#7C5CFC] flex items-center gap-1.5">
+            <MessageSquare className="w-3.5 h-3.5" />
+            <span>Connect Hub</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-[#1E1E2E]">
+            Let's Connect & Work Together
           </h2>
-          <div className="w-16 h-1 bg-primary mx-auto mb-4 rounded-full" />
-          <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
-            Have an open role, a freelance opportunity, or just want to chat about development? Feel free to write me a message!
+          <p className="text-xs text-[#6B6B85] font-normal">
+            Interested in working together or discussing an opportunity? Let's connect.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Form and Contact Detail Layout */}
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
-          {/* LEFT: Quick Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-5 space-y-6"
-          >
-            <h3 className="text-xl font-heading font-bold text-foreground mb-4">
-              Contact Information
-            </h3>
+          {/* Left Direct Contact Cards */}
+          <div className="lg:col-span-5 space-y-4">
+            
+            <div className="rounded-2xl border border-[#E9E5FF] bg-[#FAF9FF] p-5 space-y-4">
+              <h3 className="font-heading font-extrabold text-sm text-[#1E1E2E] pb-2 border-b border-[#E9E5FF]">
+                Direct Contact Information
+              </h3>
 
-            <div className="space-y-4">
-              {/* Email */}
-              <div className="flex items-center gap-4 glass rounded-xl p-5 border border-border/50 hover:border-primary/20 transition-all duration-300">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                  <Mail className="h-5 w-5" />
+              <div className="space-y-3.5 text-xs">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC] shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono text-[#6B6B85] uppercase font-bold">Email Address</div>
+                    <a
+                      href="mailto:vishakhaagrawal0508@gmail.com"
+                      className="font-bold text-[#7C5CFC] hover:underline"
+                    >
+                      vishakhaagrawal0508@gmail.com
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase">Email</h4>
-                  <a
-                    href="mailto:vishakhaagrawal0508@gmail.com"
-                    className="text-sm font-bold text-foreground hover:text-primary transition-colors"
-                  >
-                    vishakhaagrawal0508@gmail.com
-                  </a>
+
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC] shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono text-[#6B6B85] uppercase font-bold">Phone / WhatsApp</div>
+                    <a href="tel:+919760357993" className="font-mono font-bold text-[#1E1E2E] hover:text-[#7C5CFC]">
+                      +91 9760357993
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC] shrink-0">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono text-[#6B6B85] uppercase font-bold">Location</div>
+                    <span className="font-semibold text-[#1E1E2E]">Noida / Mathura, UP, India</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Phone */}
-              <div className="flex items-center gap-4 glass rounded-xl p-5 border border-border/50 hover:border-primary/20 transition-all duration-300">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase">Phone</h4>
+              {/* Social Links & Resume Buttons */}
+              <div className="pt-2 border-t border-[#E9E5FF] space-y-2">
+                <div className="grid grid-cols-2 gap-2">
                   <a
-                    href="tel:+919760357993"
-                    className="text-sm font-bold text-foreground hover:text-primary transition-colors"
+                    href="https://github.com/vishakhaa05"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E9E5FF] bg-white py-2 text-xs font-semibold hover:border-[#7C5CFC]/40 transition-colors"
                   >
-                    +91 9760357993
+                    <Github className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                  </a>
+
+                  <a
+                    href="https://www.linkedin.com/in/vishakha-4a5a462a3"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E9E5FF] bg-white py-2 text-xs font-semibold hover:border-blue-400 text-blue-600 transition-colors"
+                  >
+                    <Linkedin className="w-3.5 h-3.5" />
+                    <span>LinkedIn</span>
                   </a>
                 </div>
-              </div>
 
-              {/* Address */}
-              <div className="flex items-center gap-4 glass rounded-xl p-5 border border-border/50 hover:border-primary/20 transition-all duration-300">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase">Location</h4>
-                  <span className="text-sm font-bold text-foreground">
-                    Mathura, Uttar Pradesh, India
-                  </span>
-                </div>
+                <a
+                  href="/resume.pdf"
+                  download="Vishakha_Resume.pdf"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#7C5CFC] text-white py-2 text-xs font-semibold hover:bg-[#6b4ae0] transition-all shadow-xs"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Resume</span>
+                </a>
               </div>
             </div>
 
-            <div className="p-6 rounded-xl bg-primary/5 border border-primary/10">
-              <h4 className="text-sm font-bold text-primary mb-2">Recruiting Information</h4>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                I am actively searching for Full-Stack (MERN) developer positions, Software Internships, and freelance roles. Currently based in Mathura (open to relocation or remote work setups).
-              </p>
-            </div>
-          </motion.div>
+          </div>
 
-          {/* RIGHT: Input Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7"
-          >
-            <form onSubmit={handleSubmit} className="glass rounded-xl p-6 md:p-8 border border-border/50 space-y-5">
-              
-              {/* Name */}
+          {/* Right Contact Form */}
+          <div className="lg:col-span-7">
+            <form onSubmit={handleSubmit} className="rounded-2xl border border-[#E9E5FF] bg-[#FAF9FF] p-5 space-y-3.5">
+              <h3 className="font-heading font-extrabold text-sm text-[#1E1E2E] pb-2 border-b border-[#E9E5FF]">
+                Send a Message
+              </h3>
+
               <div>
+                <label className="text-[11px] font-semibold text-[#6B6B85] mb-1 block">Your Name</label>
                 <Input
-                  placeholder="Your Name"
+                  placeholder="e.g. Alex Johnson"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   disabled={loading}
-                  className={`bg-background/50 border-border focus:border-primary ${
-                    errors.name ? "border-destructive focus:ring-destructive" : ""
+                  className={`bg-white border-[#E9E5FF] focus:border-[#7C5CFC] text-xs rounded-xl ${
+                    errors.name ? "border-destructive" : ""
                   }`}
                 />
                 {errors.name && (
-                  <p className="text-xs text-destructive mt-1 font-semibold pl-1">
-                    {errors.name}
-                  </p>
+                  <p className="text-[10px] text-destructive mt-1 font-semibold">{errors.name}</p>
                 )}
               </div>
 
-              {/* Email */}
               <div>
+                <label className="text-[11px] font-semibold text-[#6B6B85] mb-1 block">Your Email Address</label>
                 <Input
                   type="email"
-                  placeholder="Your Email Address"
+                  placeholder="alex@example.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   disabled={loading}
-                  className={`bg-background/50 border-border focus:border-primary ${
-                    errors.email ? "border-destructive focus:ring-destructive" : ""
+                  className={`bg-white border-[#E9E5FF] focus:border-[#7C5CFC] text-xs rounded-xl ${
+                    errors.email ? "border-destructive" : ""
                   }`}
                 />
                 {errors.email && (
-                  <p className="text-xs text-destructive mt-1 font-semibold pl-1">
-                    {errors.email}
-                  </p>
+                  <p className="text-[10px] text-destructive mt-1 font-semibold">{errors.email}</p>
                 )}
               </div>
 
-              {/* Message */}
               <div>
+                <label className="text-[11px] font-semibold text-[#6B6B85] mb-1 block">Message</label>
                 <Textarea
-                  placeholder="Your Message (minimum 10 characters)"
-                  rows={5}
+                  placeholder="Write your message here..."
+                  rows={4}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   disabled={loading}
-                  className={`bg-background/50 border-border focus:border-primary resize-none ${
-                    errors.message ? "border-destructive focus:ring-destructive" : ""
+                  className={`bg-white border-[#E9E5FF] focus:border-[#7C5CFC] resize-none text-xs rounded-xl ${
+                    errors.message ? "border-destructive" : ""
                   }`}
                 />
                 {errors.message && (
-                  <p className="text-xs text-destructive mt-1 font-semibold pl-1">
-                    {errors.message}
-                  </p>
+                  <p className="text-[10px] text-destructive mt-1 font-semibold">{errors.message}</p>
                 )}
               </div>
 
-              {/* Submission button */}
               <Button
                 type="submit"
-                variant="hero"
                 size="lg"
-                className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:brightness-110"
+                className="w-full flex items-center justify-center gap-2 bg-[#7C5CFC] text-white font-semibold hover:bg-[#6b4ae0] rounded-xl shadow-xs"
                 disabled={loading}
               >
                 {loading ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Sending Message...</span>
+                    <span>Sending...</span>
                   </>
                 ) : (
                   <>
@@ -243,11 +244,12 @@ const ContactSection = () => {
                 )}
               </Button>
             </form>
-          </motion.div>
+          </div>
 
         </div>
 
       </div>
+
     </section>
   );
 };

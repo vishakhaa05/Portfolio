@@ -1,159 +1,220 @@
 import { motion } from "framer-motion";
-import Typewriter from "./Typewriter";
-import { Button } from "@/components/ui/button";
-import { ArrowDown, Github, Linkedin, Mail, Code2, GraduationCap } from "lucide-react";
+import {
+  Download,
+  Mail,
+  Github,
+  Linkedin,
+  MapPin,
+  FolderGit2,
+  Code2,
+  Trophy,
+  CheckCircle2,
+  FileText
+} from "lucide-react";
 
-const HeroSection = () => {
+interface HeroSectionProps {
+  onTabChange?: (tab: string) => void;
+  activeTab?: string;
+}
+
+const HeroSection = ({ onTabChange, activeTab }: HeroSectionProps) => {
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center section-padding pt-24 overflow-hidden"
-    >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] rounded-full bg-primary/10 blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[350px] h-[350px] rounded-full bg-[#FF8BCB]/10 blur-[120px] pointer-events-none" />
+    <section id="hero" className="w-full space-y-4">
+      
+      {/* Cover Banner */}
+      <div className="relative h-44 sm:h-56 md:h-64 w-full rounded-3xl overflow-hidden border border-[#E9E5FF] shadow-xs">
+        {/* Workspace Banner Background Image */}
+        <img
+          src="/cover_banner.jpg"
+          alt="Developer Workspace"
+          className="w-full h-full object-cover"
+        />
 
-      <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center gap-12 relative z-10">
-        
-        {/* TEXT CONTENT */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="flex-1 text-center lg:text-left"
-        >
-          <p className="text-sm font-mono text-primary font-semibold mb-4 tracking-widest uppercase">
-            Hello, I'm
-          </p>
+        {/* Soft Lavender Overlay Wash */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F0ECFF]/85 via-[#FAF9FF]/70 to-[#F0ECFF]/80 backdrop-blur-[1px]" />
 
-          <h1 className="text-5xl md:text-7xl font-heading font-bold text-gradient mb-4">
-            Vishakha
-          </h1>
+        {/* Left Quote (Diagonal handwriting style) */}
+        <div className="absolute top-6 left-6 max-w-[220px] font-serif italic text-xs sm:text-sm font-semibold text-[#7C5CFC]/90 leading-snug -rotate-12 transform select-none pointer-events-none drop-shadow-2xs">
+          "Small steps every day lead to big results." <span className="not-italic font-sans">♡</span>
+        </div>
 
-          <h2 className="text-2xl md:text-3xl font-heading font-medium text-foreground mb-6">
-            Full Stack Web Developer (MERN)
-          </h2>
+        {/* Right Handwritten Accent Quote (Diagonal style) */}
+        <div className="absolute bottom-6 right-8 text-right font-serif text-sm sm:text-lg font-bold text-[#7C5CFC]/90 tracking-wide leading-tight -rotate-6 transform select-none pointer-events-none drop-shadow-2xs">
+          Build<br />
+          Create<br />
+          Grow <span className="text-[#A78BFA]">♡</span>
+        </div>
+      </div>
 
-          <div className="text-lg md:text-xl text-muted-foreground mb-8 h-8">
-            <Typewriter
-              texts={[
-                "Building Scalable Web Apps 🚀",
-                "Crafting Premium UI/UX ✨",
-                "React • Node.js • MongoDB",
-                "TypeScript • Redis • Socket.IO",
-              ]}
-            />
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
-            <Button variant="hero" size="lg" asChild>
-              <a href="#projects">View My Work</a>
-            </Button>
-            <Button variant="hero-outline" size="lg" asChild>
-              <a href="/resume.pdf" download="Vishakha_Resume.pdf">
-                Download Resume
-              </a>
-            </Button>
-            <Button variant="ghost" size="lg" asChild className="hover:bg-primary/10 hover:text-primary">
-              <a href="#contact">Contact Me</a>
-            </Button>
-          </div>
-
-          {/* Socials & Coding Profiles */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-            {/* GitHub */}
-            <a
-              href="https://github.com/vishakhaa05"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium text-muted-foreground hover:text-primary hover:border-primary/40 transition-all duration-300"
-              title="GitHub Profile"
-            >
-              <Github className="h-4 w-4" />
-              <span>GitHub</span>
-            </a>
-
-            {/* LinkedIn */}
-            <a
-              href="https://www.linkedin.com/in/vishakha-4a5a462a3"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium text-muted-foreground hover:text-primary hover:border-primary/40 transition-all duration-300"
-              title="LinkedIn Profile"
-            >
-              <Linkedin className="h-4 w-4" />
-              <span>LinkedIn</span>
-            </a>
-
-            {/* LeetCode */}
-            <a
-              href="https://leetcode.com/u/Vishakha0508//"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium text-muted-foreground hover:text-primary hover:border-primary/40 transition-all duration-300"
-              title="LeetCode Profile"
-            >
-              <Code2 className="h-4 w-4 text-orange-500" />
-              <span>LeetCode</span>
-            </a>
-
-            {/* CodeChef */}
-            <a
-              href="https://www.codechef.com/users/vish_ag_05"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium text-muted-foreground hover:text-primary hover:border-primary/40 transition-all duration-300"
-              title="CodeChef Profile"
-            >
-              <GraduationCap className="h-4 w-4 text-amber-600" />
-              <span>CodeChef</span>
-            </a>
-          </div>
-        </motion.div>
-
-        {/* PHOTO DISPLAY */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="flex-shrink-0"
-        >
-          <div className="relative group">
-            {/* Glow Background */}
-            <div className="absolute inset-0 rounded-full bg-primary/10 blur-2xl group-hover:bg-primary/20 transition duration-500" />
-
-            {/* Gradient Outer Border */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#7C5CFC] via-[#FF8BCB] to-[#6C63FF] opacity-70 blur-[3px] group-hover:opacity-100 transition duration-500" />
-
-            {/* Profile Image Container */}
-            <div className="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-[6px] border-background z-10 shadow-2xl">
-              <img
-                src="/profile.jpg"
-                alt="Vishakha"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      {/* Profile Header Main Card */}
+      <div className="relative rounded-3xl bg-white border border-[#E9E5FF] p-6 sm:p-8 shadow-xs -mt-12 sm:-mt-16 z-10 mx-3 sm:mx-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          
+          {/* Left Side: Avatar & Bio */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            
+            {/* Avatar with Status Ring */}
+            <div className="relative shrink-0">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-white border-2 border-[#E9E5FF] shadow-md relative overflow-hidden">
+                <img
+                  src="/profile.jpg"
+                  alt="Vishakha"
+                  className="w-full h-full object-cover rounded-full"
+                />
+              </div>
+              
+              {/* Active Green Dot */}
+              <div
+                className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-[#43C98B] border-2 border-white shadow-xs"
+                title="Online & Open to Opportunities"
               />
             </div>
 
-            {/* Tiny Floating Badge */}
-            <div className="absolute -bottom-1 -right-1 bg-gradient-to-r from-[#7C5CFC] to-[#FF8BCB] text-white p-2 rounded-full shadow-lg border-2 border-background z-20 animate-bounce">
-              <Code2 className="h-5 w-5" />
+            {/* Core Info */}
+            <div className="space-y-1.5 max-w-xl">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#1E1E2E] tracking-tight">
+                  Vishakha
+                </h1>
+                
+                <span className="text-xs font-mono text-[#6B6B85]">
+                  @vishakhaa05
+                </span>
+
+                {/* Open to Opportunities Badge */}
+                <span className="px-3 py-0.5 rounded-full bg-[#F0ECFF] text-[#7C5CFC] text-[11px] font-semibold">
+                  Open to Opportunities
+                </span>
+              </div>
+
+              <h2 className="text-sm sm:text-base font-heading font-bold text-[#1E1E2E]">
+                Frontend Developer <span className="text-[#7C5CFC] font-normal">|</span> MERN Stack Developer
+              </h2>
+
+              <p className="text-xs sm:text-sm text-[#6B6B85] leading-relaxed font-normal">
+                I build responsive and user-friendly web applications with modern technologies and a strong focus on clean UI and practical solutions.
+              </p>
+
+              {/* Details & Links Bar */}
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[#6B6B85] pt-1">
+                <span className="flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#7C5CFC]" />
+                  Mathura, Uttar Pradesh
+                </span>
+
+                <a
+                  href="mailto:vishakhaagrawal0508@gmail.com"
+                  className="flex items-center gap-1 hover:text-[#7C5CFC] transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#7C5CFC]" />
+                  vishakhaagrawal0508@gmail.com
+                </a>
+
+                <div className="flex items-center gap-3 font-semibold text-[#1E1E2E]">
+                  <a
+                    href="https://github.com/vishakhaa05"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#7C5CFC] transition-colors flex items-center gap-1"
+                  >
+                    <Github className="w-3.5 h-3.5 text-[#6B6B85]" />
+                    <span>GitHub</span>
+                  </a>
+
+                  <a
+                    href="https://www.linkedin.com/in/vishakha-4a5a462a3"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#7C5CFC] transition-colors flex items-center gap-1"
+                  >
+                    <Linkedin className="w-3.5 h-3.5 text-blue-600" />
+                    <span>LinkedIn</span>
+                  </a>
+
+                  <a
+                    href="/resume.pdf"
+                    download="Vishakha_Resume.pdf"
+                    className="hover:text-[#7C5CFC] transition-colors flex items-center gap-1"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-[#7C5CFC]" />
+                    <span>Resume</span>
+                  </a>
+                </div>
+              </div>
             </div>
+
           </div>
-        </motion.div>
+
+          {/* Right Side: Stats & CTAs */}
+          <div className="space-y-4 shrink-0 border-t lg:border-t-0 border-[#E9E5FF] pt-4 lg:pt-0">
+            
+            {/* 3 Stat Boxes */}
+            <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="p-3 rounded-2xl bg-[#FAF9FF] border border-[#E9E5FF]">
+                <FolderGit2 className="w-4 h-4 text-[#7C5CFC] mx-auto mb-1" />
+                <div className="text-base sm:text-lg font-heading font-extrabold text-[#1E1E2E]">6</div>
+                <div className="text-[10px] text-[#6B6B85] font-medium">Projects Built</div>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-[#FAF9FF] border border-[#E9E5FF]">
+                <Code2 className="w-4 h-4 text-[#7C5CFC] mx-auto mb-1" />
+                <div className="text-base sm:text-lg font-heading font-extrabold text-[#1E1E2E]">12+</div>
+                <div className="text-[10px] text-[#6B6B85] font-medium">Tech Stack</div>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-[#FAF9FF] border border-[#E9E5FF]">
+                <Trophy className="w-4 h-4 text-[#7C5CFC] mx-auto mb-1" />
+                <div className="text-base sm:text-lg font-heading font-extrabold text-[#1E1E2E]">50+</div>
+                <div className="text-[10px] text-[#6B6B85] font-medium">DSA Problems</div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
+              <a
+                href="/resume.pdf"
+                download="Vishakha_Resume.pdf"
+                className="px-4 py-2.5 rounded-xl bg-[#7C5CFC] text-white text-xs font-semibold hover:bg-[#6b4ae0] transition-all shadow-xs flex items-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>View Resume</span>
+              </a>
+
+              <a
+                href="#contact"
+                onClick={() => onTabChange && onTabChange("contact")}
+                className="px-4 py-2.5 rounded-xl border border-[#E9E5FF] bg-white text-[#7C5CFC] text-xs font-semibold hover:bg-[#FAF9FF] transition-all flex items-center gap-1.5"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>Contact Me</span>
+              </a>
+
+              <a
+                href="https://github.com/vishakhaa05"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-xl border border-[#E9E5FF] bg-white text-[#1E1E2E] hover:text-[#7C5CFC] hover:bg-[#FAF9FF] transition-all"
+                title="GitHub"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/vishakha-4a5a462a3"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-xl border border-[#E9E5FF] bg-white text-blue-600 hover:bg-[#FAF9FF] transition-all"
+                title="LinkedIn"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+            </div>
+
+          </div>
+
+        </div>
       </div>
 
-      {/* Down Scroll Arrow */}
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer z-10"
-        onClick={() => {
-          document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-        }}
-      >
-        <ArrowDown className="h-6 w-6 text-muted-foreground hover:text-primary transition-colors" />
-      </motion.div>
     </section>
   );
 };

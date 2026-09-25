@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Award, Calendar, ExternalLink, Trophy, Shield } from "lucide-react";
+import { GraduationCap, Award, Trophy, Calendar, Shield, Sparkles } from "lucide-react";
 
 interface EducationItem {
   degree: string;
@@ -13,7 +13,6 @@ interface CertificationItem {
   title: string;
   issuer: string;
   date: string;
-  credentialUrl?: string;
 }
 
 interface AchievementItem {
@@ -59,153 +58,106 @@ const certificationData: CertificationItem[] = [
 const achievementData: AchievementItem[] = [
   {
     title: "Coding Profiles & DSA solving",
-    detail: "Solved 500+ algorithmic problems across CodeChef & LeetCode.",
+    detail: "Solved 50+ algorithmic problems across CodeChef & LeetCode platforms.",
     highlight: "LeetCode & CodeChef Active Solver",
   },
   {
     title: "Google Cloud Arcade Facilitator Program",
-    detail: "Achieved the Ultimate Milestone in Google Cloud tracks.",
+    detail: "Achieved the Ultimate Milestone badge across Google Cloud learning tracks.",
     highlight: "Ultimate Milestone Badge",
   },
   {
     title: "Industrial Visit to Apps Squad",
-    detail: "Gained direct exposure to agile workflows, deployment practices, and backend containerization.",
+    detail: "Gained direct exposure to agile workflows, deployment pipelines, and backend containerization.",
   },
 ];
 
 const EducationSection = () => {
   return (
-    <section id="education" className="section-padding relative overflow-hidden">
-      {/* Background radial ambient lights */}
-      <div className="absolute top-1/4 left-10 w-[300px] h-[300px] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto relative z-10">
+    <section id="achievements" className="space-y-6 scroll-mt-24">
+      
+      {/* Container Card */}
+      <div className="rounded-3xl bg-white border border-[#E9E5FF] p-6 shadow-xs space-y-6">
         
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-gradient mb-2">
-            Education & Certifications
+        {/* Section Header */}
+        <div className="border-b border-[#E9E5FF] pb-3 space-y-1">
+          <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#7C5CFC] flex items-center gap-1.5">
+            <Trophy className="w-3.5 h-3.5" />
+            <span>Accomplishments & Academics</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-[#1E1E2E]">
+            Achievements & Education
           </h2>
-          <div className="w-16 h-1 bg-primary mx-auto mb-4 rounded-full" />
-          <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
-            My academic journey, industry certifications, and key coding accomplishments.
-          </p>
-        </motion.div>
+        </div>
 
-        {/* Layout Grid */}
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* LEFT: EDUCATION */}
-          <div className="space-y-8">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                <GraduationCap className="h-5 w-5" />
+          <div className="lg:col-span-6 space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#E9E5FF]">
+              <div className="p-1.5 rounded-lg bg-[#F0ECFF] text-[#7C5CFC]">
+                <GraduationCap className="h-4 w-4" />
               </div>
-              <h3 className="text-xl font-heading font-bold text-foreground">
-                Education
+              <h3 className="text-sm font-heading font-extrabold text-[#1E1E2E]">
+                Education Journey
               </h3>
             </div>
 
-            <div className="relative border-l border-border pl-6 ml-3 space-y-8">
+            <div className="space-y-3">
               {educationData.map((edu, index) => (
                 <motion.div
                   key={edu.degree}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="relative group"
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  className="rounded-2xl border border-[#E9E5FF] bg-[#FAF9FF] p-4 space-y-2"
                 >
-                  {/* Timeline point */}
-                  <span className="absolute -left-[31px] top-1.5 w-4.5 h-4.5 rounded-full border-2 border-primary bg-background group-hover:bg-primary transition-colors duration-300" />
-
-                  <div className="glass rounded-xl p-6 border border-border/50 hover:border-primary/20 transition-all duration-300">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-semibold text-primary flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
-                        {edu.duration}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono font-bold text-[#7C5CFC] flex items-center gap-1">
+                      <Calendar className="h-3 w-3" />
+                      {edu.duration}
+                    </span>
+                    {edu.extra && (
+                      <span className="px-2.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-white text-[#7C5CFC] border border-[#E9E5FF]">
+                        {edu.extra}
                       </span>
-                      {edu.extra && (
-                        <span className="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-primary/10 text-primary border border-primary/20">
-                          {edu.extra}
-                        </span>
-                      )}
-                    </div>
-                    <h4 className="text-base font-heading font-bold text-foreground group-hover:text-primary transition-colors duration-200">
+                    )}
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-heading font-extrabold text-[#1E1E2E]">
                       {edu.degree}
                     </h4>
-                    <p className="text-sm font-semibold text-muted-foreground mt-1">
+                    <p className="text-[11px] font-semibold text-[#6B6B85] mt-0.5">
                       {edu.institution}
                     </p>
-                    <p className="text-xs text-muted-foreground/80 mt-2 flex items-center gap-1.5">
-                      <Shield className="h-3 w-3 text-primary/70" />
-                      {edu.details}
-                    </p>
+                  </div>
+
+                  <div className="text-[11px] text-[#6B6B85] pt-2 border-t border-[#E9E5FF] flex items-center gap-1.5">
+                    <Shield className="h-3 w-3 text-[#7C5CFC]" />
+                    <span>{edu.details}</span>
                   </div>
                 </motion.div>
               ))}
             </div>
           </div>
 
-          {/* RIGHT: CERTIFICATIONS & ACHIEVEMENTS */}
-          <div className="space-y-8">
-            {/* Certifications */}
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                  <Award className="h-5 w-5" />
-                </div>
-                <h3 className="text-xl font-heading font-bold text-foreground">
-                  Certifications
-                </h3>
-              </div>
-
-              <div className="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
-                {certificationData.map((cert, index) => (
-                  <motion.div
-                    key={cert.title}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="glass rounded-xl p-5 border border-border/50 hover:border-primary/20 transition-all duration-300 group"
-                  >
-                    <div className="flex justify-between items-start gap-2">
-                      <div>
-                        <h4 className="text-sm font-heading font-bold text-foreground group-hover:text-primary transition-colors">
-                          {cert.title}
-                        </h4>
-                        <p className="text-xs text-muted-foreground font-semibold mt-1">
-                          {cert.issuer}
-                        </p>
-                      </div>
-                      <span className="text-[10px] font-bold text-muted-foreground px-2 py-0.5 rounded bg-muted">
-                        {cert.date}
-                      </span>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
+          {/* RIGHT: ACHIEVEMENTS & CERTIFICATIONS */}
+          <div className="lg:col-span-6 space-y-5">
+            
             {/* Achievements */}
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                  <Trophy className="h-5 w-5" />
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#E9E5FF]">
+                <div className="p-1.5 rounded-lg bg-[#F0ECFF] text-[#7C5CFC]">
+                  <Trophy className="h-4 w-4" />
                 </div>
-                <h3 className="text-xl font-heading font-bold text-foreground">
-                  Achievements
+                <h3 className="text-sm font-heading font-extrabold text-[#1E1E2E]">
+                  Verified Achievements
                 </h3>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {achievementData.map((ach, index) => (
                   <motion.div
                     key={ach.title}
@@ -213,19 +165,21 @@ const EducationSection = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="glass rounded-xl p-5 border border-border/50 hover:border-primary/20 transition-all duration-300"
+                    className="rounded-2xl border border-[#E9E5FF] bg-[#FAF9FF] p-4 space-y-1.5"
                   >
-                    <div className="flex items-start gap-3">
-                      <div className="mt-0.5 text-primary text-xs">✦</div>
-                      <div>
-                        <h4 className="text-sm font-heading font-bold text-foreground">
+                    <div className="flex items-start gap-2.5">
+                      <div className="p-1 rounded-lg bg-[#F0ECFF] text-[#7C5CFC] shrink-0 mt-0.5">
+                        <Sparkles className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="space-y-0.5">
+                        <h4 className="text-xs font-heading font-extrabold text-[#1E1E2E]">
                           {ach.title}
                         </h4>
-                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                        <p className="text-[11px] text-[#6B6B85] leading-relaxed">
                           {ach.detail}
                         </p>
                         {ach.highlight && (
-                          <span className="inline-block mt-2 px-2 py-0.5 text-[10px] font-bold rounded bg-primary/10 text-primary">
+                          <span className="inline-block mt-1 px-2.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-white text-[#7C5CFC] border border-[#E9E5FF]">
                             {ach.highlight}
                           </span>
                         )}
@@ -236,11 +190,43 @@ const EducationSection = () => {
               </div>
             </div>
 
+            {/* Certifications */}
+            <div className="space-y-3 pt-1">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#E9E5FF]">
+                <div className="p-1.5 rounded-lg bg-[#F0ECFF] text-[#7C5CFC]">
+                  <Award className="h-4 w-4" />
+                </div>
+                <h3 className="text-sm font-heading font-extrabold text-[#1E1E2E]">
+                  Certifications
+                </h3>
+              </div>
+
+              <div className="grid sm:grid-cols-3 gap-2.5">
+                {certificationData.map((cert) => (
+                  <div
+                    key={cert.title}
+                    className="rounded-2xl border border-[#E9E5FF] bg-[#FAF9FF] p-3 space-y-1"
+                  >
+                    <h4 className="text-xs font-heading font-extrabold text-[#1E1E2E] line-clamp-2">
+                      {cert.title}
+                    </h4>
+                    <div className="text-[10px] text-[#6B6B85] font-semibold">
+                      {cert.issuer}
+                    </div>
+                    <div className="text-[10px] font-mono text-[#7C5CFC] font-bold pt-0.5">
+                      {cert.date}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
           </div>
 
         </div>
 
       </div>
+
     </section>
   );
 };
