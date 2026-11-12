@@ -65,11 +65,13 @@
     @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
-  h1, h2, .font-serif {
-    font-family: 'Playfair Display', Georgia, serif;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 }
 
@@ -88,6 +90,27 @@
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, #7C5CFC, #A78BFA);
+  }
+  .text-gradient-trendy {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #7C5CFC 0%, #C084FC 45%, #38BDF8 100%);
+  }
+  .bg-grid-pattern {
+    background-image: radial-gradient(rgba(124, 92, 252, 0.12) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .dark .bg-grid-pattern {
+    background-image: radial-gradient(rgba(167, 139, 250, 0.15) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .trendy-glow {
+    box-shadow: 0 0 50px -10px rgba(124, 92, 252, 0.3);
+  }
+  .bento-card {
+    @apply rounded-3xl border border-border bg-card/80 dark:bg-card/50 backdrop-blur-xl transition-all duration-300;
+  }
+  .bento-card:hover {
+    @apply border-primary/40 shadow-lg -translate-y-1;
   }
   .hide-scrollbar::-webkit-scrollbar {
     display: none;

@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Loader2, Download, MessageSquare } from "lucide-react";
+import { Mail, MapPin, Send, Github, Linkedin, Download, MessageSquare, CheckCircle2, Copy, Check, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 
 interface FormErrors {
@@ -14,8 +11,16 @@ interface FormErrors {
 
 const ContactSection = () => {
   const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<FormErrors>({});
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("vishakhaagrawal0508@gmail.com");
+    setCopied(true);
+    toast.success("Email copied to clipboard!");
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const validate = (): boolean => {
     const tempErrors: FormErrors = {};
@@ -45,7 +50,7 @@ const ContactSection = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) {
-      toast.error("Please fix the validation errors before sending.");
+      toast.error("Please fill in the required fields correctly.");
       return;
     }
 
@@ -54,93 +59,118 @@ const ContactSection = () => {
     setTimeout(() => {
       setLoading(false);
       toast.success("Message sent successfully!", {
-        description: "Thank you for reaching out. I will get back to you soon.",
-        duration: 5000,
+        description: "Thank you for reaching out, Vishakha will get back to you shortly.",
+        duration: 4000,
       });
       setForm({ name: "", email: "", message: "" });
       setErrors({});
-    }, 1200);
+    }, 1000);
   };
 
   return (
-    <section id="contact" className="space-y-6 scroll-mt-24">
-      
-      {/* Outer Card */}
-      <div className="rounded-3xl bg-white border border-[#E9E5FF] p-6 shadow-xs space-y-6">
+    <section id="contact" className="py-12 sm:py-16 scroll-mt-20">
+      <div className="space-y-12">
         
         {/* Section Header */}
-        <div className="border-b border-[#E9E5FF] pb-3 space-y-1">
-          <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#7C5CFC] flex items-center gap-1.5">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wide uppercase">
             <MessageSquare className="w-3.5 h-3.5" />
-            <span>Connect Hub</span>
+            <span>Get in Touch</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-[#1E1E2E]">
-            Let's Connect & Work Together
+          <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-foreground tracking-tight">
+            Let's Build Something Remarkable
           </h2>
-          <p className="text-xs text-[#6B6B85] font-normal">
-            Interested in working together or discussing an opportunity? Let's connect.
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+            Interested in hiring, collaborating on a project, or just saying hello? I'd love to hear from you.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* 2-Column Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-5xl mx-auto">
           
-          {/* Left Direct Contact Cards */}
-          <div className="lg:col-span-5 space-y-4">
-            
-            <div className="rounded-2xl border border-[#E9E5FF] bg-[#FAF9FF] p-5 space-y-4">
-              <h3 className="font-heading font-extrabold text-sm text-[#1E1E2E] pb-2 border-b border-[#E9E5FF]">
-                Direct Contact Information
-              </h3>
+          {/* Left Column: Direct Contact Info Bento */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-5 space-y-6"
+          >
+            <div className="bento-card p-6 sm:p-8 space-y-6">
+              <div>
+                <h3 className="text-xl font-heading font-extrabold text-foreground">
+                  Contact Information
+                </h3>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Direct channels to connect with me.
+                </p>
+              </div>
 
-              <div className="space-y-3.5 text-xs">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC] shrink-0">
-                    <Mail className="w-4 h-4" />
+              <div className="space-y-4 text-xs sm:text-sm">
+                {/* Email with copy button */}
+                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-muted/40 border border-border/50">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono text-muted-foreground uppercase">Email Address</div>
+                      <a
+                        href="mailto:vishakhaagrawal0508@gmail.com"
+                        className="font-semibold text-foreground hover:text-primary transition-colors text-xs truncate max-w-[160px] sm:max-w-[200px] block"
+                      >
+                        vishakhaagrawal0508@gmail.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={handleCopyEmail}
+                    className="p-2 rounded-xl bg-background border border-border hover:bg-muted text-muted-foreground hover:text-foreground transition-colors shrink-0"
+                    title="Copy Email"
+                  >
+                    {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                  </button>
+                </div>
+
+                {/* Location */}
+                <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-muted/40 border border-border/50">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono text-[#6B6B85] uppercase font-bold">Email Address</div>
-                    <a
-                      href="mailto:vishakhaagrawal0508@gmail.com"
-                      className="font-bold text-[#7C5CFC] hover:underline"
-                    >
-                      vishakhaagrawal0508@gmail.com
-                    </a>
+                    <div className="text-[10px] font-mono text-muted-foreground uppercase">Location</div>
+                    <p className="font-semibold text-foreground">
+                      Mathura, Uttar Pradesh, India
+                    </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC] shrink-0">
-                    <Phone className="w-4 h-4" />
+                {/* Status */}
+                <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-muted/40 border border-border/50">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono text-[#6B6B85] uppercase font-bold">Phone / WhatsApp</div>
-                    <a href="tel:+919760357993" className="font-mono font-bold text-[#1E1E2E] hover:text-[#7C5CFC]">
-                      +91 9760357993
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-[#F0ECFF] text-[#7C5CFC] shrink-0">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-mono text-[#6B6B85] uppercase font-bold">Location</div>
-                    <span className="font-semibold text-[#1E1E2E]">Noida / Mathura, UP, India</span>
+                    <div className="text-[10px] font-mono text-muted-foreground uppercase">Work Status</div>
+                    <p className="font-semibold text-foreground">
+                      Open to Full-Time, Remote & Internships
+                    </p>
                   </div>
                 </div>
               </div>
 
-              {/* Social Links & Resume Buttons */}
-              <div className="pt-2 border-t border-[#E9E5FF] space-y-2">
-                <div className="grid grid-cols-2 gap-2">
+              {/* Social Channels */}
+              <div className="pt-4 border-t border-border/60 space-y-3">
+                <div className="text-xs font-semibold text-foreground">Social Connect</div>
+                <div className="flex items-center gap-3">
                   <a
                     href="https://github.com/vishakhaa05"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E9E5FF] bg-white py-2 text-xs font-semibold hover:border-[#7C5CFC]/40 transition-colors"
+                    className="flex-1 py-2.5 px-3 rounded-full border border-border bg-card/70 hover:bg-muted text-foreground text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
                   >
-                    <Github className="w-3.5 h-3.5" />
+                    <Github className="w-4 h-4" />
                     <span>GitHub</span>
                   </a>
 
@@ -148,9 +178,9 @@ const ContactSection = () => {
                     href="https://www.linkedin.com/in/vishakha-4a5a462a3"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E9E5FF] bg-white py-2 text-xs font-semibold hover:border-blue-400 text-blue-600 transition-colors"
+                    className="flex-1 py-2.5 px-3 rounded-full border border-border bg-card/70 hover:bg-muted text-foreground text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
                   >
-                    <Linkedin className="w-3.5 h-3.5" />
+                    <Linkedin className="w-4 h-4 text-blue-600" />
                     <span>LinkedIn</span>
                   </a>
                 </div>
@@ -158,98 +188,112 @@ const ContactSection = () => {
                 <a
                   href="/resume.pdf"
                   download="Vishakha_Resume.pdf"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#7C5CFC] text-white py-2 text-xs font-semibold hover:bg-[#6b4ae0] transition-all shadow-xs"
+                  className="w-full py-2.5 px-4 rounded-full bg-primary text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs hover:opacity-90 transition-opacity"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download Resume</span>
+                  <Download className="w-4 h-4" />
+                  <span>Download Resume (PDF)</span>
                 </a>
               </div>
+
             </div>
+          </motion.div>
 
-          </div>
-
-          {/* Right Contact Form */}
-          <div className="lg:col-span-7">
-            <form onSubmit={handleSubmit} className="rounded-2xl border border-[#E9E5FF] bg-[#FAF9FF] p-5 space-y-3.5">
-              <h3 className="font-heading font-extrabold text-sm text-[#1E1E2E] pb-2 border-b border-[#E9E5FF]">
-                Send a Message
-              </h3>
-
+          {/* Right Column: Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-7"
+          >
+            <form
+              onSubmit={handleSubmit}
+              className="bento-card p-6 sm:p-8 space-y-5"
+            >
               <div>
-                <label className="text-[11px] font-semibold text-[#6B6B85] mb-1 block">Your Name</label>
-                <Input
-                  placeholder="e.g. Alex Johnson"
+                <h3 className="text-xl font-heading font-extrabold text-foreground">
+                  Send Me a Message
+                </h3>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Drop your thoughts, opportunities, or inquiries below.
+                </p>
+              </div>
+
+              {/* Name */}
+              <div className="space-y-1.5">
+                <label htmlFor="name" className="text-xs font-semibold text-foreground">
+                  Your Name <span className="text-red-500">*</span>
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  placeholder="e.g. John Doe"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  disabled={loading}
-                  className={`bg-white border-[#E9E5FF] focus:border-[#7C5CFC] text-xs rounded-xl ${
-                    errors.name ? "border-destructive" : ""
+                  className={`w-full px-4 py-2.5 rounded-2xl border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/40 transition-colors ${
+                    errors.name ? "border-red-500" : "border-border"
                   }`}
                 />
-                {errors.name && (
-                  <p className="text-[10px] text-destructive mt-1 font-semibold">{errors.name}</p>
-                )}
+                {errors.name && <p className="text-[11px] text-red-500">{errors.name}</p>}
               </div>
 
-              <div>
-                <label className="text-[11px] font-semibold text-[#6B6B85] mb-1 block">Your Email Address</label>
-                <Input
+              {/* Email */}
+              <div className="space-y-1.5">
+                <label htmlFor="email" className="text-xs font-semibold text-foreground">
+                  Your Email <span className="text-red-500">*</span>
+                </label>
+                <input
+                  id="email"
                   type="email"
-                  placeholder="alex@example.com"
+                  placeholder="e.g. john@example.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  disabled={loading}
-                  className={`bg-white border-[#E9E5FF] focus:border-[#7C5CFC] text-xs rounded-xl ${
-                    errors.email ? "border-destructive" : ""
+                  className={`w-full px-4 py-2.5 rounded-2xl border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/40 transition-colors ${
+                    errors.email ? "border-red-500" : "border-border"
                   }`}
                 />
-                {errors.email && (
-                  <p className="text-[10px] text-destructive mt-1 font-semibold">{errors.email}</p>
-                )}
+                {errors.email && <p className="text-[11px] text-red-500">{errors.email}</p>}
               </div>
 
-              <div>
-                <label className="text-[11px] font-semibold text-[#6B6B85] mb-1 block">Message</label>
-                <Textarea
-                  placeholder="Write your message here..."
+              {/* Message */}
+              <div className="space-y-1.5">
+                <label htmlFor="message" className="text-xs font-semibold text-foreground">
+                  Your Message <span className="text-red-500">*</span>
+                </label>
+                <textarea
+                  id="message"
                   rows={4}
+                  placeholder="Hi Vishakha, I loved your portfolio projects and would like to discuss..."
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  disabled={loading}
-                  className={`bg-white border-[#E9E5FF] focus:border-[#7C5CFC] resize-none text-xs rounded-xl ${
-                    errors.message ? "border-destructive" : ""
+                  className={`w-full px-4 py-2.5 rounded-2xl border bg-background text-foreground text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/40 transition-colors resize-none ${
+                    errors.message ? "border-red-500" : "border-border"
                   }`}
                 />
-                {errors.message && (
-                  <p className="text-[10px] text-destructive mt-1 font-semibold">{errors.message}</p>
-                )}
+                {errors.message && <p className="text-[11px] text-red-500">{errors.message}</p>}
               </div>
 
-              <Button
+              {/* Submit Button */}
+              <button
                 type="submit"
-                size="lg"
-                className="w-full flex items-center justify-center gap-2 bg-[#7C5CFC] text-white font-semibold hover:bg-[#6b4ae0] rounded-xl shadow-xs"
                 disabled={loading}
+                className="w-full py-3 px-6 rounded-full bg-gradient-to-r from-primary via-purple-600 to-indigo-600 text-white font-semibold text-sm shadow-md shadow-primary/25 hover:shadow-lg hover:shadow-primary/35 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Sending...</span>
-                  </>
+                  <span>Sending message...</span>
                 ) : (
                   <>
-                    <Send className="h-4 w-4" />
+                    <Send className="w-4 h-4" />
                     <span>Send Message</span>
                   </>
                 )}
-              </Button>
+              </button>
             </form>
-          </div>
+          </motion.div>
 
         </div>
 
       </div>
-
     </section>
   );
 };
